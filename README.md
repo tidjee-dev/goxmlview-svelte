@@ -1,4 +1,4 @@
-# goxmlview-svelte (Phase 6.1: adapter core)
+# goxmlview-svelte
 
 TypeScript runtime support for [GXV](https://github.com/tidjee-dev/goxmlview) compiled definitions. No `.svelte`
 files yet — components land in 6.2, which will add the `svelte`
