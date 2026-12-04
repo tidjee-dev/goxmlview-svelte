@@ -1,9 +1,9 @@
 # goxmlview-svelte
 
 TypeScript runtime support for [GXV](https://github.com/tidjee-dev/goxmlview) compiled definitions. No `.svelte`
-files yet — components land in 6.2, which will add the `svelte`
-dependency. This package is pure logic and runs anywhere (browser,
-SSR, tests).
+files yet — the renderer components land later in 6.2. The pure-TS core
+runs anywhere (browser, SSR, tests); the `svelte` + shadcn-svelte
+toolchain is already installed for the upcoming components.
 
 Normative references (in the `goxmlview` repo):
 - [GXV specification](https://github.com/tidjee-dev/goxmlview/blob/main/docs/GXV-SPEC.md)
@@ -15,9 +15,13 @@ Normative references (in the `goxmlview` repo):
   byte-for-byte where it matters (truthiness, totality, short-circuit).
 - `src/i18n.ts` — translation resolution over an app dictionary.
 - `src/events.ts` — action dispatch registry (transport-agnostic).
+- `src/resolve.ts` — property/binding/visibility resolution over live
+  scope objects (the single `kind`-switch; unknown kinds warn + ignore).
+- `src/context.ts` — ambient `GxvContext` (`setContext`/`getContext`;
+  row scope travels as props, not context).
 
 ```bash
 npm install
 npm test    # vitest run
-npm run check  # tsc --noEmit
+npm run check  # tsc --noEmit + svelte-check
 ```
