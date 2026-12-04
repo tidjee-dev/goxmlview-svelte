@@ -6,6 +6,7 @@
 		"strict": true,
 		"skipLibCheck": true,
 		"noEmit": true,
+		"resolveJsonModule": true,
 		"paths": {
 			"$lib": [
 				"./src/lib"
@@ -16,6 +17,7 @@
 		}
 	},
 	"include": [
-		"src"
+		"src",
+		"vitest.setup.ts"
 	]
 }

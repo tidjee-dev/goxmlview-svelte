@@ -1,0 +1,71 @@
+<script lang="ts" module>
+	const warnedTypes = new Set<string>();
+
+	/** Forward-compat fallback: unknown node types warn (once per type) and render nothing. */
+	function warnUnknown(type: string): null {
+		if (!warnedTypes.has(type)) {
+			warnedTypes.add(type);
+			console.warn(`[goxmlview-svelte] ignoring node of unknown type ${JSON.stringify(type)}`);
+		}
+		return null;
+	}
+</script>
+
+<script lang="ts">
+	import Button from './Button.svelte';
+	import Column from './Column.svelte';
+	import Field from './Field.svelte';
+	import Flex from './Flex.svelte';
+	import Heading from './Heading.svelte';
+	import Input from './Input.svelte';
+	import Table from './Table.svelte';
+	import Text from './Text.svelte';
+	import { getGxvContext } from '../context.js';
+	import { isVisible } from '../resolve.js';
+	import type { RuntimeNode } from '../types.js';
+
+	/**
+	 * Recursive view renderer: `node -> component`. Owns the `visible`
+	 * gate so no leaf can implement it slightly differently.
+	 *
+	 * Covers the 6.2 slice (flex, heading, text, button, input, table,
+	 * column, field). grid/card/section/divider/textarea/select/option/
+	 * checkbox land in follow-ups and currently take the unknown-type
+	 * path — warn and skip the subtree, never crash.
+	 *
+	 * NOTE: leaves import this module back (Flex renders children via
+	 * GxvNode). The cycle is safe because every use is deferred to
+	 * render time — nothing runs at module evaluation.
+	 */
+	interface Props {
+		node: RuntimeNode;
+		row?: unknown;
+		rowIndex?: number;
+	}
+
+	let { node, row, rowIndex }: Props = $props();
+	const ctx = getGxvContext();
+	const visible = $derived(isVisible(node, ctx));
+</script>
+
+{#if visible}
+	{#if node.type === 'flex'}
+		<Flex {node} {row} {rowIndex} />
+	{:else if node.type === 'heading'}
+		<Heading {node} />
+	{:else if node.type === 'text'}
+		<Text {node} />
+	{:else if node.type === 'button'}
+		<Button {node} />
+	{:else if node.type === 'input'}
+		<Input {node} />
+	{:else if node.type === 'table'}
+		<Table {node} />
+	{:else if node.type === 'column'}
+		<Column {node} {row} {rowIndex} />
+	{:else if node.type === 'field'}
+		<Field {node} {row} />
+	{:else}
+		{@const _ = warnUnknown(node.type)}
+	{/if}
+{/if}

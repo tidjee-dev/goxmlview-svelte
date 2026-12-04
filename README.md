@@ -19,9 +19,17 @@ Normative references (in the `goxmlview` repo):
   scope objects (the single `kind`-switch; unknown kinds warn + ignore).
 - `src/context.ts` — ambient `GxvContext` (`setContext`/`getContext`;
   row scope travels as props, not context).
+- `src/gxv/` — renderer: `GxvView` (owns `ui`/`state`, publishes context),
+  `GxvNode` (recursive switch + `visible` gate), and leaf components for
+  `flex`, `heading`, `text`, `button`, `input`, `table`, `column`, `field`
+  (shadcn-backed; `grid`/`card`/`section`/`divider`/`textarea`/`select`/
+  `option`/`checkbox` land next).
+- `testdata/compiled/` — vendored upstream fixtures (`list`/`form`/`detail`);
+  behavior tests live in `src/gxv/renderer.test.ts`.
 
 ```bash
 npm install
 npm test    # vitest run
-npm run check  # tsc --noEmit + svelte-check
+npm run check  # svelte-check (covers .ts + .svelte; plain tsc cannot
+               # resolve .svelte module exports, so it is not used)
 ```
