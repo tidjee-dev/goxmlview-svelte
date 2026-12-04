@@ -1,10 +1,10 @@
 <!-- svelte-ignore state_referenced_locally: all prop reads below are intentionally initial-only snapshots (the view owns its state after mount) -->
 <script lang="ts">
 	import GxvNode from './GxvNode.svelte';
-	import { setGxvContext } from '../context.js';
-	import { ActionDispatcher } from '../events.js';
-	import { createTranslator, type Translator } from '../i18n.js';
-	import { isRuntimeView, type RuntimeView } from '../types.js';
+	import { setGxvContext } from '../core/context.js';
+	import { ActionDispatcher } from '../core/events.js';
+	import { createTranslator, type Translator } from '../core/i18n.js';
+	import { isRuntimeView, type RuntimeView } from '../core/types.js';
 
 	/**
 	 * Root of the GXV renderer. Owns the writable `ui`/`state` stores,

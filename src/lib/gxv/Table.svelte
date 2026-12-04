@@ -1,9 +1,9 @@
 <script lang="ts">
 	import * as Table from '$lib/components/ui/table';
 	import Column from './Column.svelte';
-	import { getGxvContext } from '../context.js';
-	import { resolveProperty } from '../resolve.js';
-	import type { RuntimeNode } from '../types.js';
+	import { getGxvContext } from '../core/context.js';
+	import { resolveProperty } from '../core/resolve.js';
+	import type { RuntimeNode } from '../core/types.js';
 
 	interface Props {
 		node: RuntimeNode;

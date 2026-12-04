@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Card from './Card.svelte';
-	import type { RuntimeNode } from '../types.js';
+	import type { RuntimeNode } from '../core/types.js';
 
 	/**
 	 * Semantic grouping (§6.1: same shape as card). The adapter renders

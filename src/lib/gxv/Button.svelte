@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { Button } from '$lib/components/ui/button';
-	import { getGxvContext } from '../context.js';
-	import { isDisabled, resolveProperty } from '../resolve.js';
-	import type { RuntimeNode } from '../types.js';
+	import { getGxvContext } from '../core/context.js';
+	import { isDisabled, resolveProperty } from '../core/resolve.js';
+	import type { RuntimeNode } from '../core/types.js';
 
 	/** GXV variant -> shadcn variant. Fallback is "secondary": the spec default the compiler materializes. */
 	const VARIANT = { primary: 'default', secondary: 'secondary', danger: 'destructive', ghost: 'ghost' } as const;

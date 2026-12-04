@@ -2,13 +2,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import GxvView from './GxvView.svelte';
-import { ActionDispatcher } from '../events.js';
-import { createTranslator } from '../i18n.js';
-import { isRuntimeView, type RuntimeView } from '../types.js';
-import type { Binding, PropertyValue, RuntimeNode } from '../types.js';
-import detailJson from '../../testdata/compiled/detail.json';
-import formJson from '../../testdata/compiled/form.json';
-import listJson from '../../testdata/compiled/list.json';
+import { ActionDispatcher } from '../core/events.js';
+import { createTranslator } from '../core/i18n.js';
+import { isRuntimeView, type RuntimeView } from '../core/types.js';
+import type { Binding, PropertyValue, RuntimeNode } from '../core/types.js';
+import detailJson from '../../../testdata/compiled/detail.json';
+import formJson from '../../../testdata/compiled/form.json';
+import listJson from '../../../testdata/compiled/list.json';
 
 /**
  * Fixture behavior tests: render the vendored upstream `testdata/compiled`

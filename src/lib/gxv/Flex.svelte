@@ -15,10 +15,10 @@
 
 <script lang="ts">
 	import GxvNode from './GxvNode.svelte';
-	import { getGxvContext } from '../context.js';
-	import { resolveProperty } from '../resolve.js';
+	import { getGxvContext } from '../core/context.js';
+	import { resolveProperty } from '../core/resolve.js';
 	import { gapClass } from './layout.js';
-	import type { RuntimeNode } from '../types.js';
+	import type { RuntimeNode } from '../core/types.js';
 
 	interface Props {
 		node: RuntimeNode;

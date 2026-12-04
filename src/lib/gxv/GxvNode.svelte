@@ -26,9 +26,9 @@
 	import Table from './Table.svelte';
 	import Text from './Text.svelte';
 	import Textarea from './Textarea.svelte';
-	import { getGxvContext } from '../context.js';
-	import { isVisible } from '../resolve.js';
-	import type { RuntimeNode } from '../types.js';
+	import { getGxvContext } from '../core/context.js';
+	import { isVisible } from '../core/resolve.js';
+	import type { RuntimeNode } from '../core/types.js';
 
 	/**
 	 * Recursive view renderer: `node -> component`. Owns the `visible`

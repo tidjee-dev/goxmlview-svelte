@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { Input } from '$lib/components/ui/input';
-	import { getGxvContext } from '../context.js';
-	import { isDisabled, readBindingValue, resolveProperty, writeBindingValue } from '../resolve.js';
-	import type { RuntimeNode } from '../types.js';
+	import { getGxvContext } from '../core/context.js';
+	import { isDisabled, readBindingValue, resolveProperty, writeBindingValue } from '../core/resolve.js';
+	import type { RuntimeNode } from '../core/types.js';
 
 	const INPUT_TYPES = ['text', 'number', 'email', 'password', 'date'] as const;
 

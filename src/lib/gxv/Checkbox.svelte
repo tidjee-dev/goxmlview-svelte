@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { Checkbox } from '$lib/components/ui/checkbox';
 	import * as Field from '$lib/components/ui/field';
-	import { getGxvContext } from '../context.js';
-	import { isDisabled, isTruthyValue, readBindingValue, resolveProperty, writeBindingValue } from '../resolve.js';
-	import type { RuntimeNode } from '../types.js';
+	import { getGxvContext } from '../core/context.js';
+	import { isDisabled, isTruthyValue, readBindingValue, resolveProperty, writeBindingValue } from '../core/resolve.js';
+	import type { RuntimeNode } from '../core/types.js';
 
 	/**
 	 * Custom (non-native) checkbox — the full-fidelity choice. Display

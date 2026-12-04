@@ -1,8 +1,8 @@
 <script lang="ts">
 	import * as Field from '$lib/components/ui/field';
-	import { getGxvContext } from '../context.js';
-	import { resolveFieldPath, resolveProperty } from '../resolve.js';
-	import type { RuntimeNode } from '../types.js';
+	import { getGxvContext } from '../core/context.js';
+	import { resolveFieldPath, resolveProperty } from '../core/resolve.js';
+	import type { RuntimeNode } from '../core/types.js';
 
 	/**
 	 * Single-record display (form/detail views). `field` resolves

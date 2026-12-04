@@ -1,8 +1,8 @@
 <script lang="ts">
 	import * as Select from '$lib/components/ui/select';
-	import { getGxvContext } from '../context.js';
-	import { isDisabled, readBindingValue, resolveProperty, writeBindingValue } from '../resolve.js';
-	import type { RuntimeNode } from '../types.js';
+	import { getGxvContext } from '../core/context.js';
+	import { isDisabled, readBindingValue, resolveProperty, writeBindingValue } from '../core/resolve.js';
+	import type { RuntimeNode } from '../core/types.js';
 
 	/** One option. Never rendered standalone — only via `Select`, inside a `Select.Group`. */
 	interface Props {

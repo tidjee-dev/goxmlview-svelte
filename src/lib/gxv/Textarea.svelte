@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { Textarea } from '$lib/components/ui/textarea';
-	import { getGxvContext } from '../context.js';
-	import { isDisabled, readBindingValue, resolveProperty, writeBindingValue } from '../resolve.js';
-	import type { RuntimeNode } from '../types.js';
+	import { getGxvContext } from '../core/context.js';
+	import { isDisabled, readBindingValue, resolveProperty, writeBindingValue } from '../core/resolve.js';
+	import type { RuntimeNode } from '../core/types.js';
 
 	/**
 	 * Same binding contract as `Input` (one-way displays, two-way reads

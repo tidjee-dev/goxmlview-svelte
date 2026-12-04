@@ -1,8 +1,8 @@
 <script lang="ts">
 	import * as Table from '$lib/components/ui/table';
-	import { getGxvContext } from '../context.js';
-	import { resolveFieldPath, resolveProperty } from '../resolve.js';
-	import type { RuntimeNode } from '../types.js';
+	import { getGxvContext } from '../core/context.js';
+	import { resolveFieldPath, resolveProperty } from '../core/resolve.js';
+	import type { RuntimeNode } from '../core/types.js';
 
 	/**
 	 * Data cell. Never rendered standalone — only by `Table`, which

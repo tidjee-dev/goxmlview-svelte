@@ -1,9 +1,9 @@
 <script lang="ts">
 	import * as Select from '$lib/components/ui/select';
 	import Option from './Option.svelte';
-	import { getGxvContext } from '../context.js';
-	import { isDisabled, readBindingValue, resolveProperty, writeBindingValue } from '../resolve.js';
-	import type { RuntimeNode } from '../types.js';
+	import { getGxvContext } from '../core/context.js';
+	import { isDisabled, readBindingValue, resolveProperty, writeBindingValue } from '../core/resolve.js';
+	import type { RuntimeNode } from '../core/types.js';
 
 	/**
 	 * Custom (non-native) dropdown — the full-fidelity choice. Controlled:
