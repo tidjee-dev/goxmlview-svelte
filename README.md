@@ -20,10 +20,15 @@ Normative references (in the `goxmlview` repo):
 - `src/context.ts` — ambient `GxvContext` (`setContext`/`getContext`;
   row scope travels as props, not context).
 - `src/gxv/` — renderer: `GxvView` (owns `ui`/`state`, publishes context),
-  `GxvNode` (recursive switch + `visible` gate), and leaf components for
-  `flex`, `heading`, `text`, `button`, `input`, `table`, `column`, `field`
-  (shadcn-backed; `grid`/`card`/`section`/`divider`/`textarea`/`select`/
-  `option`/`checkbox` land next).
+  `GxvNode` (recursive switch + `visible` gate + unknown-type fallback),
+  and leaf components for all 16 runtime types (`flex`, `grid`, `card`,
+  `section`, `divider`, `heading`, `text`, `button`, `input`, `textarea`,
+  `select`, `option`, `checkbox`, `table`, `column`, `field`), shadcn-backed
+  where a primitive exists (`select` is pinned `type="single"`; `section`
+  renders as a card — visual treatment is the adapter's choice).
+- `src/gxv/layout.ts` — static Tailwind class maps (`gap-*`, `grid-cols-*`,
+  `col-span-*`) so the scanner sees complete literals; unknown values
+  yield no class (never an adapter default).
 - `testdata/compiled/` — vendored upstream fixtures (`list`/`form`/`detail`);
   behavior tests live in `src/gxv/renderer.test.ts`.
 

@@ -11,27 +11,13 @@
 		between: 'justify-between',
 		around: 'justify-around'
 	} as const;
-	const GAP: Record<string, string> = {
-		'0': 'gap-0',
-		'1': 'gap-1',
-		'2': 'gap-2',
-		'3': 'gap-3',
-		'4': 'gap-4',
-		'5': 'gap-5',
-		'6': 'gap-6',
-		'7': 'gap-7',
-		'8': 'gap-8',
-		'9': 'gap-9',
-		'10': 'gap-10',
-		'11': 'gap-11',
-		'12': 'gap-12'
-	};
 </script>
 
 <script lang="ts">
 	import GxvNode from './GxvNode.svelte';
 	import { getGxvContext } from '../context.js';
 	import { resolveProperty } from '../resolve.js';
+	import { gapClass } from './layout.js';
 	import type { RuntimeNode } from '../types.js';
 
 	interface Props {
@@ -49,7 +35,7 @@
 			DIRECTION[String(resolveProperty(node, 'direction', ctx) ?? '') as keyof typeof DIRECTION] ?? '',
 			ALIGN[String(resolveProperty(node, 'align', ctx) ?? '') as keyof typeof ALIGN] ?? '',
 			JUSTIFY[String(resolveProperty(node, 'justify', ctx) ?? '') as keyof typeof JUSTIFY] ?? '',
-			GAP[String(resolveProperty(node, 'gap', ctx) ?? '')] ?? ''
+			gapClass(resolveProperty(node, 'gap', ctx))
 		]
 			.filter(Boolean)
 			.join(' ')

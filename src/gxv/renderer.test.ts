@@ -5,6 +5,7 @@ import GxvView from './GxvView.svelte';
 import { ActionDispatcher } from '../events.js';
 import { createTranslator } from '../i18n.js';
 import { isRuntimeView, type RuntimeView } from '../types.js';
+import type { Binding, PropertyValue, RuntimeNode } from '../types.js';
 import detailJson from '../../testdata/compiled/detail.json';
 import formJson from '../../testdata/compiled/form.json';
 import listJson from '../../testdata/compiled/list.json';
@@ -81,6 +82,75 @@ afterEach(() => {
 	vi.restoreAllMocks();
 });
 
+function viewOf(children: RuntimeNode[]): RuntimeView {
+	return {
+		schemaVersion: '1',
+		id: 'test.view',
+		type: 'generic',
+		root: { type: 'flex', properties: {}, bindings: {}, events: {}, children }
+	};
+}
+
+function textNode(text: string, extra: Record<string, PropertyValue> = {}): RuntimeNode {
+	return {
+		type: 'text',
+		properties: { text: { kind: 'string', value: text }, ...extra },
+		bindings: {},
+		events: {},
+		children: []
+	};
+}
+
+function inputNode(ref: string, mode: Binding['mode'] = 'twoWay'): RuntimeNode {
+	return {
+		type: 'input',
+		properties: { 'input-type': { kind: 'enum', value: 'text' } },
+		bindings: { value: { ref, mode } },
+		events: {},
+		children: []
+	};
+}
+
+function textareaNode(ref: string, mode: Binding['mode'] = 'twoWay'): RuntimeNode {
+	return {
+		type: 'textarea',
+		properties: {},
+		bindings: { value: { ref, mode } },
+		events: {},
+		children: []
+	};
+}
+
+function optionNode(value: string, label: string): RuntimeNode {
+	return {
+		type: 'option',
+		properties: { value: { kind: 'string', value }, label: { kind: 'string', value: label } },
+		bindings: {},
+		events: {},
+		children: []
+	};
+}
+
+function selectNode(ref: string, action: string, options: Array<[string, string]>): RuntimeNode {
+	return {
+		type: 'select',
+		properties: { required: { kind: 'boolean', value: false } },
+		bindings: { value: { ref, mode: 'twoWay' } },
+		events: { change: { action } },
+		children: options.map(([value, label]) => optionNode(value, label))
+	};
+}
+
+function checkboxNode(ref: string, label: string, action: string): RuntimeNode {
+	return {
+		type: 'checkbox',
+		properties: { label: { kind: 'string', value: label } },
+		bindings: { checked: { ref, mode: 'twoWay' } },
+		events: { change: { action } },
+		children: []
+	};
+}
+
 describe('contacts.list', () => {
 	it('renders translated heading, headers, and dataset rows', () => {
 		setup(listView, { datasets: { contacts: CONTACTS } });
@@ -99,27 +169,7 @@ describe('contacts.list', () => {
 	});
 
 	it('shares two-way state between components bound to the same ref', async () => {
-		const inputNode = (ref: string) => ({
-			type: 'input',
-			properties: {
-				'input-type': { kind: 'enum', value: 'text' }
-			},
-			bindings: { value: { ref, mode: 'twoWay' } },
-			events: {},
-			children: []
-		});
-		const { user } = setup({
-			schemaVersion: '1',
-			id: 'test.shared',
-			type: 'generic',
-			root: {
-				type: 'flex',
-				properties: {},
-				bindings: {},
-				events: {},
-				children: [inputNode('ui.shared'), inputNode('ui.shared')]
-			}
-		} as unknown as RuntimeView);
+		const { user } = setup(viewOf([inputNode('ui.shared'), inputNode('ui.shared')]));
 		const [first, second] = screen.getAllByRole('textbox');
 		await user.type(first!, 'ada');
 		// Proves the write landed in the shared store (not just the
@@ -202,18 +252,9 @@ describe('contacts.detail', () => {
 });
 
 describe('renderer robustness', () => {
-	function flex(children: unknown[]): RuntimeView {
-		return {
-			schemaVersion: '1',
-			id: 'test.view',
-			type: 'generic',
-			root: { type: 'flex', properties: {}, bindings: {}, events: {}, children: children as never[] }
-		};
-	}
-
 	it('warns and skips unknown node types while rendering siblings', () => {
 		const spy = vi.spyOn(console, 'warn').mockImplementation(() => {});
-		const view = flex([
+		const view = viewOf([
 			{
 				type: 'carousel',
 				properties: {},
@@ -247,5 +288,107 @@ describe('renderer robustness', () => {
 		expect(() => setup({ schemaVersion: '2', id: 'x', type: 'list', root: null } as unknown as RuntimeView)).toThrow(
 			/schemaVersion/
 		);
+	});
+});
+
+describe('layout, containers, and remaining inputs', () => {
+	it('renders grid tracks, gaps, and spanned items', () => {
+		setup(
+			viewOf([
+				{
+					type: 'grid',
+					properties: { columns: { kind: 'integer', value: 2 }, gap: { kind: 'integer', value: 4 } },
+					bindings: {},
+					events: {},
+					children: [
+						textNode('Wide', { span: { kind: 'integer', value: 2 } }),
+						textNode('A'),
+						textNode('B')
+					]
+				}
+			])
+		);
+		expect(screen.getByText('A').closest('.grid')).toHaveClass('grid-cols-2', 'gap-4');
+		expect(screen.getByText('Wide').parentElement).toHaveClass('col-span-2');
+		// Unspanned children render without wrapper noise.
+		expect(screen.getByText('A').parentElement).toHaveClass('grid');
+	});
+
+	it('renders titled cards with header and content', () => {
+		setup(
+			viewOf([
+				{
+					type: 'card',
+					properties: { title: { kind: 'string', value: 'Stats' }, gap: { kind: 'integer', value: 4 } },
+					bindings: {},
+					events: {},
+					children: [textNode('Kid')]
+				}
+			])
+		);
+		expect(screen.getByText('Stats')).toBeInTheDocument();
+		expect(screen.getByText('Kid')).toBeInTheDocument();
+	});
+
+	it('renders untitled cards as children only', () => {
+		setup(
+			viewOf([
+				{ type: 'card', properties: {}, bindings: {}, events: {}, children: [textNode('Kid')] }
+			])
+		);
+		expect(screen.getByText('Kid')).toBeInTheDocument();
+	});
+
+	it('renders sections like cards (adapter choice)', () => {
+		setup(
+			viewOf([
+				{
+					type: 'section',
+					properties: { title: { kind: 'string', value: 'Group' } },
+					bindings: {},
+					events: {},
+					children: [textNode('Kid')]
+				}
+			])
+		);
+		expect(screen.getByText('Group')).toBeInTheDocument();
+		expect(screen.getByText('Kid')).toBeInTheDocument();
+	});
+
+	it('renders dividers as separators', () => {
+		setup(viewOf([{ type: 'divider', properties: {}, bindings: {}, events: {}, children: [] }]));
+		expect(screen.getByRole('separator')).toBeInTheDocument();
+	});
+
+	it('shares two-way state between textareas bound to the same ref', async () => {
+		const { user } = setup(viewOf([textareaNode('ui.bio'), textareaNode('ui.bio')]));
+		const [first, second] = screen.getAllByRole('textbox');
+		await user.type(first!, 'hello');
+		expect(second).toHaveValue('hello');
+	});
+
+	it('writes select choices back to ui.* and dispatches change', async () => {
+		const { user, seen } = setup(
+			viewOf([selectNode('ui.pick', 'sel.changed', [['a', 'A'], ['b', 'B']]), inputNode('ui.pick')]),
+			{ actions: ['sel.changed'] }
+		);
+		await user.click(screen.getByRole('combobox'));
+		// bits-ui v2 items are role-less divs (no role="option"), so query by label text.
+		await user.click(await screen.findByText('B'));
+		// The sibling input bound to the same ref proves the store write.
+		expect(screen.getByRole('textbox')).toHaveValue('b');
+		expect(seen).toEqual(['sel.changed']);
+	});
+
+	it('toggles checkbox state and dispatches change', async () => {
+		const { user, seen } = setup(viewOf([checkboxNode('ui.agree', 'Agree', 'agree.changed'), inputNode('ui.agree')]), {
+			actions: ['agree.changed']
+		});
+		const box = screen.getByRole('checkbox', { name: 'Agree' });
+		await user.click(box);
+		expect(screen.getByRole('textbox')).toHaveValue('true');
+		await user.click(box);
+		expect(screen.getByRole('textbox')).toHaveValue('false');
+		expect(seen).toEqual(['agree.changed', 'agree.changed']);
 	});
 });
