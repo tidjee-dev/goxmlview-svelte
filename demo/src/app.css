@@ -1,0 +1,4 @@
+/* Preview theme: Tailwind plus this repo's dev theme (shadcn tokens).
+   Consuming apps bring their own theme instead — styling is theirs. */
+@import 'tailwindcss';
+@import '../../src/app.css';

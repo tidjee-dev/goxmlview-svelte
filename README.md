@@ -34,6 +34,16 @@ Normative references (in the `goxmlview` repo):
 - `testdata/compiled/` — vendored upstream fixtures (`list`/`form`/`detail`);
   behavior tests live in `src/lib/gxv/renderer.test.ts`.
 
+## Demo preview app
+
+`demo/` is a plain-Vite preview (never published) importing the library
+source directly, so iteration needs no build. Fixture switcher
+(`list`/`form`/`detail`), EN/FR locale switcher (a fresh Translator over
+the same JSON — no recompilation, no refetch), live action log, reset.
+`demo/src/demo-data.test.ts` guards that every fixture action routes
+through the demo dispatcher. Language switches remount (fresh `ui`/`state`);
+a state-preserving switch is a follow-up.
+
 ## Packaging
 
 Published surface is `dist/` built by `svelte-package` (`npm run package`):
@@ -48,4 +58,5 @@ npm install
 npm test    # vitest run
 npm run check  # svelte-check (covers .ts + .svelte; plain tsc cannot
                # resolve .svelte module exports, so it is not used)
+npm run dev    # preview app with hot reload (demo/, never published)
 ```
